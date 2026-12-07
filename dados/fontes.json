@@ -1,0 +1,45 @@
+{
+  "dePara": "dados/de-para.csv",
+  "fontes": [
+    {
+      "nome": "feed-exemplo",
+      "tipo": "json",
+      "caminho": "dados/feed-exemplo.json",
+      "jsonCaminho": "produtos",
+      "loja": "Netshoes",
+      "mapeamento": {
+        "sku": "id",
+        "titulo": "nome",
+        "loja": "loja",
+        "preco": "preco",
+        "preco_de": "preco_de",
+        "frete": "frete",
+        "parcelas": "parcelas",
+        "tamanhos": "tamanhos",
+        "url": "url",
+        "atualizado_em": "atualizado_em"
+      }
+    },
+    {
+      "nome": "meu-feed-csv",
+      "ativo": false,
+      "tipo": "csv",
+      "url": "https://exemplo.com/feed.csv",
+      "loja": "FutFanatics",
+      "headers": {
+        "Authorization": "Bearer ${FEED_TOKEN}"
+      },
+      "mapeamento": {
+        "sku": "sku",
+        "titulo": "product_name",
+        "preco": "price",
+        "preco_de": "list_price",
+        "frete": "shipping",
+        "parcelas": "installments",
+        "tamanhos": "sizes",
+        "url": "deep_link",
+        "atualizado_em": "last_updated"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Dependências (o projeto não tem nenhuma hoje, mas evita ruído futuro)
+node_modules/
+
+# Segredos e configurações locais
+.env
+.env.*
+dados/fontes.local.json
+
+# Logs e temporários
+*.log
+*.tmp
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store

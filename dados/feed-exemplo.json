@@ -1,0 +1,143 @@
+{
+  "produtos": [
+    {
+      "id": "FLAM2025CASA",
+      "nome": "Camisa Flamengo 2025/26 Torcedor Masculina",
+      "loja": "Netshoes",
+      "preco": 209.9,
+      "preco_de": 249.9,
+      "frete": 0,
+      "parcelas": 4,
+      "tamanhos": ["P", "M", "G", "GG"],
+      "url": "https://www.netshoes.com.br/busca?q=camisa%20flamengo%202025",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "FLAM2025CASA-CENTAURO",
+      "nome": "Camisa Flamengo 2025/26 Torcedor",
+      "loja": "Centauro",
+      "preco": 219.9,
+      "preco_de": 259.9,
+      "frete": 0,
+      "parcelas": 4,
+      "tamanhos": ["P", "M", "G", "GG", "XG"],
+      "url": "https://www.centauro.com.br/busca?q=camisa%20flamengo%202025",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "FLAM2025CASA-ADIDAS",
+      "nome": "Camisa Flamengo 2025/26 Torcedor Oficial",
+      "loja": "adidas",
+      "preco": 229.9,
+      "frete": 0,
+      "parcelas": 4,
+      "tamanhos": ["P", "M", "G", "GG", "XG"],
+      "url": "https://www.adidas.com.br/busca?q=camisa%20flamengo",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "FLAM1981RETRO",
+      "nome": "Camisa Flamengo 1981 Retrô",
+      "loja": "FutFanatics",
+      "preco": 249.9,
+      "preco_de": 299.9,
+      "frete": 19.9,
+      "parcelas": 4,
+      "tamanhos": ["P", "M", "G", "GG"],
+      "url": "https://www.futfanatics.com.br/busca?q=flamengo%201981",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "PAL2025FORA",
+      "nome": "Camisa Palmeiras 2025 Torcedor Fora",
+      "loja": "Centauro",
+      "preco": 179.9,
+      "preco_de": 219.9,
+      "frete": 0,
+      "parcelas": 3,
+      "tamanhos": ["P", "M", "G", "GG"],
+      "url": "https://www.centauro.com.br/busca?q=camisa%20palmeiras%202025",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "COR2025JOG",
+      "nome": "Camisa Corinthians 2025 Jogador",
+      "loja": "Nike",
+      "preco": 299.9,
+      "frete": 0,
+      "parcelas": 5,
+      "tamanhos": ["P", "M", "G", "GG", "XG"],
+      "url": "https://www.nike.com.br/busca?q=camisa%20corinthians",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "SAO2025CASA",
+      "nome": "Camisa São Paulo 2025 Torcedor Casa",
+      "loja": "Netshoes",
+      "preco": 189.9,
+      "preco_de": 229.9,
+      "frete": 0,
+      "parcelas": 3,
+      "tamanhos": ["P", "M", "G", "GG"],
+      "url": "https://www.netshoes.com.br/busca?q=camisa%20sao%20paulo%202025",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "BRA1994RETRO",
+      "nome": "Camisa Brasil 1994 Retrô",
+      "loja": "FutFanatics",
+      "preco": 259.9,
+      "preco_de": 319.9,
+      "frete": 19.9,
+      "parcelas": 4,
+      "tamanhos": ["P", "M", "G", "GG"],
+      "url": "https://www.futfanatics.com.br/busca?q=camisa%20brasil%201994",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "FLA-ESPECIAL",
+      "nome": "Manto Rubro-Negro 2025 Torcedor",
+      "loja": "Magazine Luiza",
+      "preco": 199.9,
+      "preco_de": 239.9,
+      "frete": 0,
+      "parcelas": 3,
+      "tamanhos": ["M", "G", "GG"],
+      "url": "https://www.magazineluiza.com.br/busca/camisa%20flamengo/",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "FLAM2025-AMBIGUO",
+      "nome": "Camisa Flamengo 2025 Masculina",
+      "loja": "Netshoes",
+      "preco": 199.9,
+      "frete": 0,
+      "parcelas": 3,
+      "tamanhos": ["P", "M", "G", "GG"],
+      "url": "https://www.netshoes.com.br/busca?q=camisa%20flamengo",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "PAL2025-TERCEIRO",
+      "nome": "Camisa Palmeiras 2025 Terceiro",
+      "loja": "Centauro",
+      "preco": 189.9,
+      "frete": 0,
+      "parcelas": 3,
+      "tamanhos": ["P", "M", "G", "GG"],
+      "url": "https://www.centauro.com.br/busca?q=camisa%20palmeiras",
+      "atualizado_em": "2026-12-05"
+    },
+    {
+      "id": "SEM-TIME",
+      "nome": "Camisa de time importada",
+      "loja": "Netshoes",
+      "preco": 99.9,
+      "frete": 0,
+      "parcelas": 2,
+      "tamanhos": ["M", "G"],
+      "url": "https://www.netshoes.com.br/busca?q=camisa%20de%20time",
+      "atualizado_em": "2026-12-05"
+    }
+  ]
+}
