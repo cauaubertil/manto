@@ -5,6 +5,8 @@
 ![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-zero-0b3b31)
 ![CI](https://github.com/cauaubertil/manto/actions/workflows/ci.yml/badge.svg)
 
+> **Demo:** [cauaubertil.github.io/manto](https://cauaubertil.github.io/manto/)
+
 Site no conceito do trivago, mas para **camisas de futebol**: o catálogo reúne modelos de vários times e, em cada camisa, compara as ofertas de diferentes lojas (preço, frete, parcelamento e tamanhos) para mostrar onde está a melhor compra.
 
 > Projeto 100% front-end, sem dependências. Por padrão roda em **modo demonstração**, com preços, fretes e notas ilustrativos. Para usar **dados e links reais**, importe um CSV e desligue a demonstração em `assets/js/config.js`.
