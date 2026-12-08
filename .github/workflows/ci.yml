@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -27,8 +28,14 @@ jobs:
             node --check "$arquivo"
           done
 
+      - name: Verificar integridade do catálogo
+        run: node scripts/verificar.js
+
       - name: Validar catálogo e coleta
         run: node scripts/coletar-ofertas.js --seco
 
       - name: Validar importador
         run: node scripts/importar-ofertas.js dados/ofertas-exemplo.csv "$RUNNER_TEMP/ofertas-ci.js"
+
+      - name: Verificar ofertas importadas
+        run: node scripts/verificar.js "$RUNNER_TEMP/ofertas-ci.js"
