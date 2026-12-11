@@ -175,9 +175,9 @@
     {
       id: 'bahia-2025-casa', time: 'Bahia', liga: 'Brasileirão Série A',
       temporada: '2025', versao: 'Torcedor', titulo: 'Camisa Bahia 2025 Casa',
-      padrao: 'listras3', cores: ['#1a4fa0', '#d0021b', '#f5f5f0'],
+      padrao: 'liso', cores: ['#f5f5f0', '#1a4fa0', '#d0021b'],
       base: 174.9, seed: 13, avaliacao: 4.7, avaliacoes: 143,
-      descricao: 'Tricolor de listras azuis, vermelhas e brancas. Modelo com gola careca e tecido de secagem rápida.'
+      descricao: 'Modelo torcedor do uniforme titular branco do Bahia em 2025, com azul na gola e nos detalhes.'
     },
     {
       id: 'santos-2025-casa', time: 'Santos', liga: 'Brasileirão Série A',
