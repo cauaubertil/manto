@@ -488,18 +488,34 @@
     const aside = $('#filtros');
     const backdrop = $('#filtros-backdrop');
     const abrirBtn = $('#abrir-filtros');
+    const fundoInerte = [];
 
     const abrirFiltros = () => {
+      if (aside.classList.contains('is-open')) return;
       aside.classList.add('is-open');
+      aside.setAttribute('role', 'dialog');
+      aside.setAttribute('aria-modal', 'true');
       backdrop.hidden = false;
       document.body.classList.add('filters-open');
       abrirBtn.setAttribute('aria-expanded', 'true');
       $('#fechar-filtros').focus({ preventScroll: true });
+
+      for (let painel = aside; painel !== document.body; painel = painel.parentElement) {
+        for (const irmao of painel.parentElement.children) {
+          if (irmao === painel || irmao === backdrop || irmao.inert) continue;
+          irmao.inert = true;
+          fundoInerte.push(irmao);
+        }
+      }
     };
 
     const fecharFiltros = ({ devolverFoco = true } = {}) => {
       if (!aside.classList.contains('is-open')) return;
       aside.classList.remove('is-open');
+      aside.removeAttribute('role');
+      aside.removeAttribute('aria-modal');
+      for (const elemento of fundoInerte) elemento.inert = false;
+      fundoInerte.length = 0;
       backdrop.hidden = true;
       document.body.classList.remove('filters-open');
       abrirBtn.setAttribute('aria-expanded', 'false');
