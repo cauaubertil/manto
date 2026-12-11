@@ -5,9 +5,29 @@
 (function () {
   'use strict';
 
-  const { $, $$, esc, norm, fmt, resumoOfertas, cardHTML, toast } = window.Manto;
+  const { $, $$, esc, norm, slugTime, urlTime, fmt, resumoOfertas, cardHTML, toast } = window.Manto;
   const MAX_PRECO = 600;
-  const catalogo = window.CAMISAS;
+  const paginaTime = document.body.dataset.page === 'time';
+  const timeSlug = new URLSearchParams(window.location.search).get('time');
+  const time = paginaTime
+    ? window.CAMISAS.find((camisa) => slugTime(camisa.time) === timeSlug)?.time
+    : null;
+  const catalogo = paginaTime ? window.CAMISAS.filter((camisa) => camisa.time === time) : window.CAMISAS;
+
+  if (paginaTime) {
+    if (!time) {
+      $('#titulo-time').textContent = 'Time não encontrado';
+      $('#time-nao-encontrado').hidden = false;
+      return;
+    }
+    const titulo = `Camisas de ${time}`;
+    document.title = `${titulo} — Manto`;
+    $('meta[name="description"]').content =
+      `Compare preços de camisas de ${time} em várias lojas e filtre por temporada, versão e tamanho.`;
+    $('link[rel="canonical"]').href = new URL(urlTime(time), 'https://cauaubertil.github.io/manto/');
+    $('#titulo-time').textContent = titulo;
+    $('#catalogo').hidden = false;
+  }
 
   const estado = {
     q: '',
@@ -34,7 +54,7 @@
   function lerURL() {
     const params = new URLSearchParams(window.location.search);
     estado.q = (params.get('q') || '').trim();
-    estado.times = (params.get('time') || '').split(',').filter(Boolean);
+    estado.times = paginaTime ? [] : (params.get('time') || '').split(',').filter(Boolean);
     estado.ligas = (params.get('liga') || '').split(',').filter(Boolean);
     estado.temporadas = (params.get('temporada') || '').split(',').filter(Boolean);
     estado.versoes = (params.get('versao') || '').split(',').filter(Boolean);
@@ -56,7 +76,8 @@
 
     const params = new URLSearchParams();
     if (estado.q) params.set('q', estado.q);
-    if (estado.times.length) params.set('time', estado.times.join(','));
+    if (paginaTime) params.set('time', timeSlug);
+    else if (estado.times.length) params.set('time', estado.times.join(','));
     if (estado.ligas.length) params.set('liga', estado.ligas.join(','));
     if (estado.temporadas.length) params.set('temporada', estado.temporadas.join(','));
     if (estado.versoes.length) params.set('versao', estado.versoes.join(','));
@@ -121,7 +142,7 @@
       .join('');
 
     $('#filtros-conteudo').innerHTML = `
-      ${grupo('Time', 'time', `<div class="check-list" id="lista-times">${listaTimes}</div>`, true, `
+      ${paginaTime ? '' : grupo('Time', 'time', `<div class="check-list" id="lista-times">${listaTimes}</div>`, true, `
         <label class="mini-search">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
           <input type="search" id="busca-time" placeholder="Buscar time" aria-label="Buscar time na lista">
@@ -449,7 +470,7 @@
 
     /* Busca do hero */
     const formHero = $('#busca-hero');
-    formHero.addEventListener('submit', (evento) => {
+    formHero?.addEventListener('submit', (evento) => {
       evento.preventDefault();
 
       const q = $('#busca-hero-q').value.trim();
@@ -553,7 +574,7 @@
     });
 
     /* Alerta de preço (demonstração) */
-    $('#form-alerta').addEventListener('submit', (evento) => {
+    $('#form-alerta')?.addEventListener('submit', (evento) => {
       evento.preventDefault();
       const email = $('#email-alerta');
       if (!email.value.includes('@')) {
@@ -620,7 +641,9 @@
   }
 
   function preencherHeroComEstado() {
-    $('#busca-hero-q').value = estado.q;
+    const buscaHero = $('#busca-hero-q');
+    if (!buscaHero) return;
+    buscaHero.value = estado.q;
 
     const temporada = estado.temporadas.length === 1 ? estado.temporadas[0] : '';
     const opcaoTemporada = $('#busca-hero-temporada').querySelector(`option[value="${temporada}"]`);
@@ -634,11 +657,12 @@
   lerURL();
   montarFiltros();
   configurarEventos();
-  preencherHero();
-  preencherLojas();
-  preencherHeroComEstado();
+  if (!paginaTime) {
+    preencherHero();
+    preencherLojas();
+  }
   $('#empty-jersey').innerHTML = window.Manto.jerseySVG(
-    window.Manto.porId('flamengo-1981-retro') || window.CAMISAS[0],
+    paginaTime ? catalogo[0] : window.Manto.porId('flamengo-1981-retro') || window.CAMISAS[0],
     'jersey-ghost'
   );
   atualizarControles();
