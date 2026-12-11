@@ -316,9 +316,12 @@ function casarProduto(produto, catalogo, dePara, mapa) {
   }
 
   if (segundo && melhor.pontos - segundo.pontos <= 1) {
+    const concorrentes = pontuados.filter((item) => melhor.pontos - item.pontos <= 1).slice(0, 3);
+    const chave = escaparCSV(sku || chaveTitulo);
     return {
       erro: 'correspondência ambígua',
-      detalhe: pontuados.slice(0, 3).map((item) => `${item.camisa.id} (${item.pontos})`)
+      detalhe: pontuados.slice(0, 3).map((item) => `${item.camisa.id} (${item.pontos})`),
+      sugestoesDePara: concorrentes.map((item) => `${chave};${escaparCSV(item.camisa.id)}`)
     };
   }
 
@@ -610,7 +613,12 @@ async function principal() {
 
       const casamento = casarProduto(produto, catalogo, dePara, fonte.mapeamento);
       if (casamento.erro) {
-        resumo.ignoradas.push(`${identificacao}: ${casamento.erro}${casamento.detalhe ? ` — ${casamento.detalhe.join(', ')}` : ''}`);
+        let mensagem = `${identificacao}: ${casamento.erro}${casamento.detalhe ? ` — ${casamento.detalhe.join(', ')}` : ''}`;
+        if (casamento.sugestoesDePara) {
+          mensagem += '\n      Confirme o modelo e copie uma linha para o CSV de de-para.\n';
+          mensagem += casamento.sugestoesDePara.map((linha) => `      ${linha}`).join('\n');
+        }
+        resumo.ignoradas.push(mensagem);
         continue;
       }
 
