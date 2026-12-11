@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camisas por time — Manto</title>
+  <meta name="description" content="Compare preços de camisas por time em várias lojas.">
+  <meta name="theme-color" content="#0c3b32">
+  <link rel="canonical" href="https://cauaubertil.github.io/manto/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="time">
+  <a class="skip-link" href="#conteudo">Pular para o catálogo</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <div class="wrap team-heading">
+      <a href="index.html#catalogo">Todas as camisas</a>
+      <h1 id="titulo-time">Camisas por time</h1>
+      <p id="time-nao-encontrado" hidden>Escolha um time no catálogo para ver as camisas disponíveis.</p>
+    </div>
+
+    <section class="wrap catalog-section" id="catalogo" hidden>
+      <div class="catalog-grid">
+        <aside class="filters" id="filtros" aria-label="Filtros do catálogo">
+          <div class="filters-head">
+            <h2>Filtros</h2>
+            <button class="filters-close" id="fechar-filtros" type="button" aria-label="Fechar filtros">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+            <button class="link-btn" id="limpar-filtros" type="button">Limpar</button>
+          </div>
+          <div id="filtros-conteudo"></div>
+          <div class="filters-footer">
+            <button class="btn btn-primary" id="aplicar-filtros" type="button">Ver resultados</button>
+          </div>
+        </aside>
+
+        <div class="results">
+          <div class="results-bar">
+            <div class="results-top">
+              <h2>Camisas disponíveis <span class="count-pill" id="contagem">0</span></h2>
+              <div class="results-tools">
+                <button class="btn btn-ghost filter-toggle" id="abrir-filtros" type="button" aria-controls="filtros" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+                  Filtros
+                </button>
+                <label class="sort-field" for="ordem">
+                  <span>Ordenar por</span>
+                  <select id="ordem">
+                    <option value="relevancia">Mais relevantes</option>
+                    <option value="preco">Menor preço</option>
+                    <option value="desconto">Maior desconto</option>
+                    <option value="avaliacao">Melhor avaliadas</option>
+                    <option value="nome">Nome (A–Z)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="results-search">
+              <label class="sr-only" for="busca-lista">Buscar no catálogo</label>
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+              </span>
+              <input id="busca-lista" type="search" placeholder="Buscar camisa" autocomplete="off">
+              <button class="search-clear" id="limpar-busca" type="button" aria-label="Limpar busca" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="active-chips" id="chips-ativos" aria-label="Filtros ativos"></div>
+          </div>
+
+            <div class="cards" id="grid"></div>
+
+            <p class="sr-only" id="anuncio-resultados" role="status" aria-live="polite"></p>
+
+          <div class="empty" id="vazio" hidden>
+            <div class="empty-jersey" id="empty-jersey" aria-hidden="true"></div>
+            <h3>Nenhuma camisa encontrada</h3>
+            <p>Tente outra busca, remova o filtro de tamanho ou aumente o limite de preço.</p>
+            <button class="btn btn-primary" type="button" id="limpar-vazio">Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="filters-backdrop" id="filtros-backdrop" hidden></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ofertas-reais.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/catalogo.js"></script>
+</body>
+</html>

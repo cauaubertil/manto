@@ -25,6 +25,9 @@
     .toLowerCase()
     .trim();
 
+  const slugTime = (time) => norm(time).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const urlTime = (time) => `time.html?time=${slugTime(time)}`;
+
   const fmt = (valor) => BRL.format(Number(valor) || 0);
   const fmtCompact = (valor) => Number.isInteger(valor)
     ? `R$ ${valor}`
@@ -287,6 +290,8 @@
     const descontoTag = desconto > 0
       ? `<span class="badge badge-discount">-${desconto}%</span>`
       : '<span class="badge badge-new">Novo</span>';
+    const linkTime = document.body.dataset.page === 'time' ? ''
+      : `<a href="${urlTime(camisa.time)}">${esc(camisa.time)}</a> · `;
 
     return `<article class="card" style="--tint:${tint};--tint2:${tint2}">
       <div class="card-thumb">
@@ -301,7 +306,7 @@
         <span class="chip-version">${esc(camisa.versao)}</span>
       </div>
       <div class="card-body">
-        <p class="card-kicker">${esc(camisa.liga)} · ${esc(camisa.temporada)}</p>
+        <p class="card-kicker">${linkTime}${esc(camisa.liga)} · ${esc(camisa.temporada)}</p>
         <h3 class="card-title"><a href="${url}">${esc(camisa.titulo)}</a></h3>
         <p class="card-rating">${estrela} <strong>${camisa.avaliacao.toFixed(1).replace('.', ',')}</strong>
           <span>(${camisa.avaliacoes})</span>
@@ -382,10 +387,8 @@
         </div>
         <div class="footer-col">
           <h2>Times em alta</h2>
-          <a href="index.html?q=Flamengo">Flamengo</a>
-          <a href="index.html?q=Corinthians">Corinthians</a>
-          <a href="index.html?q=Palmeiras">Palmeiras</a>
-          <a href="index.html?q=Real Madrid">Real Madrid</a>
+          ${['Flamengo', 'Corinthians', 'Palmeiras', 'Real Madrid']
+            .map((time) => `<a href="${urlTime(time)}">${time}</a>`).join('')}
         </div>
         <div class="footer-col">
           <h2>Sobre</h2>
@@ -425,7 +428,7 @@
   /* --------------------------- API pública --------------------------- */
 
   window.Manto = {
-    $, $$, esc, norm, fmt, fmtCompact, hexToRgba, ICON, estrela,
+    $, $$, esc, norm, slugTime, urlTime, fmt, fmtCompact, hexToRgba, ICON, estrela,
     todas, porId, ofertasValidas, resumoOfertas, tamanhosDaCamisa, descontoDaOferta,
     jerseySVG, cardHTML, renderChrome, toast,
     ehFavorito, alternarFavorito, limparFavoritos,

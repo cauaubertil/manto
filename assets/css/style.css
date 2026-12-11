@@ -727,6 +727,21 @@ input[type="search"]::-webkit-search-decoration {
 
 /* ----------------------------- Catálogo ----------------------------- */
 
+.team-heading {
+  padding-top: clamp(24px, 5vw, 56px);
+}
+
+.team-heading h1 {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.team-heading a,
+.card-kicker a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .catalog-section {
   padding: 42px 0 12px;
   scroll-margin-top: 82px;
